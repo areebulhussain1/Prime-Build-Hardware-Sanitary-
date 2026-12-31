@@ -1,0 +1,864 @@
+
+/* ==========================================
+   PRIMEBUILD HARDWARE & SANITARY
+   Main Stylesheet
+   ========================================== */
+
+/* 01. GLOBAL SETTINGS */
+:root {
+    --primary: #142b45;
+    --secondary: #f59e0b;
+    --dark: #101820;
+    --light: #f5f7fa;
+    --white: #ffffff;
+    --gray: #687586;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --shadow: 0 8px 25px rgba(0,0,0,.08);
+    --radius: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: min(1180px, 92%);
+    margin: auto;
+}
+
+.section {
+    padding: 65px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.section-title p {
+    color: var(--gray);
+}
+
+/* 02. TOP BAR */
+.top-bar {
+    background: var(--primary);
+    color: var(--white);
+    padding: 9px 0;
+    font-size: 13px;
+}
+
+.top-bar .container {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* 03. HEADER */
+header {
+    background: var(--white);
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.logo span {
+    color: var(--secondary);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+nav a:hover {
+    color: var(--secondary);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cart-button {
+    background: var(--secondary);
+    color: var(--dark);
+    border: none;
+    border-radius: 7px;
+    padding: 11px 16px;
+    font-weight: 700;
+}
+
+.cart-button:hover {
+    background: #e28b00;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    font-size: 25px;
+}
+
+/* 04. HERO */
+.hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    color: var(--white);
+    background:
+      linear-gradient(90deg, rgba(10,25,42,.94), rgba(10,25,42,.45)),
+      url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600")
+      center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 650px;
+    padding: 75px 0;
+}
+
+.hero-content .tag {
+    display: inline-block;
+    background: var(--secondary);
+    color: var(--dark);
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #e3e8ef;
+    margin-bottom: 28px;
+}
+
+.btn {
+    display: inline-block;
+    border: none;
+    padding: 13px 23px;
+    border-radius: 7px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: var(--secondary);
+    color: var(--dark);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    background: #ffc04c;
+}
+
+.btn-outline {
+    border: 1px solid var(--white);
+    color: var(--white);
+    margin-left: 10px;
+}
+
+/* 05. BENEFITS */
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 30px 0;
+}
+
+.benefit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.benefit-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #fff4df;
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.benefit h3 {
+    font-size: 14px;
+}
+
+.benefit p {
+    font-size: 12px;
+    color: var(--gray);
+}
+
+/* 06. CATEGORIES */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.category-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    min-height: 210px;
+    background: var(--light);
+}
+
+.category-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.category-card:hover img {
+    transform: scale(1.07);
+}
+
+.category-card h3 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    color: var(--white);
+    padding: 25px 15px 15px;
+    background: linear-gradient(transparent, rgba(0,0,0,.85));
+}
+
+/* 07. PRODUCT TOOLBAR */
+.product-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+    max-width: 350px;
+    width: 100%;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 12px;
+}
+
+.search-box button {
+    border: none;
+    background: var(--primary);
+    color: var(--white);
+    padding: 0 17px;
+}
+
+.filter-select {
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+}
+
+/* 08. PRODUCTS */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.product-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: .25s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.product-image {
+    height: 210px;
+    background: var(--light);
+    position: relative;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 15px;
+}
+
+.product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--success);
+    color: var(--white);
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.product-info {
+    padding: 17px;
+}
+
+.product-category {
+    color: var(--gray);
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.product-info h3 {
+    font-size: 16px;
+    margin: 7px 0;
+    min-height: 45px;
+}
+
+.product-rating {
+    color: #f59e0b;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.product-price {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 13px;
+}
+
+.product-price small {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--gray);
+}
+
+.add-cart {
+    width: 100%;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    padding: 11px;
+    font-weight: 700;
+}
+
+.add-cart:hover {
+    background: var(--secondary);
+    color: var(--dark);
+}
+
+.no-products {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 35px;
+    color: var(--gray);
+}
+
+/* 09. PROMO BANNER */
+.promo-banner {
+    background: var(--primary);
+    color: var(--white);
+    padding: 55px 35px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.promo-banner h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.promo-banner p {
+    color: #dce4ed;
+    margin-bottom: 22px;
+}
+
+/* 10. ABOUT */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.about-content h2 {
+    font-size: 30px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.about-content p {
+    color: var(--gray);
+    margin-bottom: 15px;
+}
+
+/* 11. CONTACT */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.contact-info {
+    background: var(--primary);
+    color: var(--white);
+    padding: 30px;
+    border-radius: var(--radius);
+}
+
+.contact-info h3 {
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    margin-bottom: 15px;
+    color: #e1e8f0;
+}
+
+.contact-form {
+    display: grid;
+    gap: 13px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+}
+
+.contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--secondary);
+}
+
+/* 12. FOOTER */
+footer {
+    background: #0d1d2d;
+    color: var(--white);
+    padding: 50px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 35px;
+}
+
+.footer-column h3 {
+    margin-bottom: 15px;
+}
+
+.footer-column p,
+.footer-column a {
+    display: block;
+    color: #b9c5d1;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.footer-column a:hover {
+    color: var(--secondary);
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #334354;
+    padding-top: 18px;
+    color: #aebdca;
+    font-size: 13px;
+}
+
+/* 13. CART MODAL */
+.cart-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 500;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.cart-modal.active {
+    display: flex;
+}
+
+.cart-content {
+    background: var(--white);
+    width: min(600px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.close-cart {
+    border: none;
+    background: transparent;
+    font-size: 25px;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.cart-item h4 {
+    font-size: 14px;
+}
+
+.cart-item p {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.cart-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart-controls button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border);
+    background: var(--light);
+    border-radius: 4px;
+}
+
+.remove-item {
+    color: var(--danger);
+    border: none !important;
+    background: transparent !important;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    font-weight: 800;
+    padding: 20px 0;
+}
+
+.checkout-button {
+    width: 100%;
+    border: none;
+    background: var(--secondary);
+    padding: 14px;
+    border-radius: 7px;
+    font-weight: 800;
+}
+
+/* 14. CHECKOUT FORM */
+.checkout-form {
+    display: none;
+    margin-top: 20px;
+    gap: 12px;
+}
+
+.checkout-form.active {
+    display: grid;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.checkout-form textarea {
+    min-height: 75px;
+}
+
+/* 15. NOTIFICATIONS */
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--primary);
+    color: var(--white);
+    padding: 14px 20px;
+    border-radius: 7px;
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: .3s;
+    pointer-events: none;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 16. RESPONSIVE TABLET */
+@media (max-width: 950px) {
+    .product-grid,
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .benefits {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav {
+        gap: 13px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* 17. RESPONSIVE MOBILE */
+@media (max-width: 650px) {
+    .header-content {
+        min-height: 68px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        box-shadow: var(--shadow);
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .cart-button {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 410px;
+    }
+
+    .hero-content {
+        padding: 55px 0;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .section {
+        padding: 45px 0;
+    }
+
+    .section-title h2 {
+        font-size: 25px;
+    }
+
+    .product-grid,
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .product-info {
+        padding: 12px;
+    }
+
+    .product-info h3 {
+        font-size: 13px;
+    }
+
+    .product-price {
+        font-size: 16px;
+    }
+
+    .benefits {
+        gap: 15px 8px;
+    }
+
+    .benefit h3 {
+        font-size: 12px;
+    }
+
+    .benefit p {
+        font-size: 10px;
+    }
+
+    .about-grid,
+    .contact-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image img {
+        height: 250px;
+    }
+
+    .promo-banner {
+        padding: 35px 20px;
+    }
+
+    .promo-banner h2 {
+        font-size: 23px;
+    }
+
+    .btn-outline {
+        margin: 10px 0 0;
+    }
+
+    .cart-content {
+        padding: 18px;
+    }
+}
+
+/* 18. SMALL MOBILE */
+@media (max-width: 380px) {
+    .product-grid,
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 220px;
+    }
+
+    .benefits {
+        grid-template-columns: 1fr;
+    }
+}
